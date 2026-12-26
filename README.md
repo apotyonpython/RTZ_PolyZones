@@ -1,51 +1,58 @@
-# RTZ PolyZones v0.1.2
+# RTZ PolyZones v0.1.3
 
-Draw interactive zones in Story Mode with the mouse. **Left-click** each corner, follow the live guide and press **F8** to close and save. F6 no longer places points. Hide outlines without disabling RTZ Target interactions.
+Create interactive zones in GTA 6 Story Mode. **Shift + left-click** a supported object to build a box around its model, or **left-click** individual corners to draw a custom shape. You can look around while editing, test the result with RTZ Target and export the coordinates to Lua.
 
-The included Windows PowerShell fix lets Desktop Export refresh an existing `Created PolyZones.lua` after you change a zone. It resolves the “path is not of a legal form” error.
+[Download PolyZones v0.1.3 for Windows x64](https://github.com/apotyonpython/RTZ_PolyZones/releases/tag/v0.1.3) · [Get RTZ Mod Manager HF3](https://github.com/apotyonpython/RTZ-Mod-Manager/releases/tag/v0.1.0.3)
 
-[Download the latest release](https://github.com/apotyonpython/RTZ_PolyZones/releases/latest) including the installer, plugin source and tests.
+## Create a zone around an object
 
-## Install on Windows x64
+For example, you can turn a shipping container into a target without marking each corner by hand.
 
-Use **VISE 1.0.1** with Luau and **RTZ Target v0.1.5** enabled. QuickCMD v0.5.0 is optional. Close the game and launcher and stop any previous export watcher with **Ctrl+C** before updating.
+1. Stand near the container and enter `/pzcreate container` in QuickCMD. Without QuickCMD, press **Ctrl + Shift + F6** to start a draft with an automatic name.
+2. Point at the container and **hold Shift while you left-click**. The editor reads the model dimensions and rotation, then previews a four-corner box around the object, from its base to its top.
+3. Move the camera to check the fit. **Page Up / Page Down** adjusts the top. Hold **Shift** with those keys to adjust the bottom.
+4. Press **F8** to save. To try a different object, **Shift + left-click** it before saving. **F7** restores the draft you had before the preview. **F9** cancels the draft.
+5. Hold **Left Alt** near the saved zone and select **Interact** in RTZ Target. Use `/pzhide` to hide the outlines while keeping the interaction active.
 
-### RTZ Mod Manager
+**The zone stays where you saved it.** Moving the object later leaves the zone at its original coordinates. Automatic boxes work on individual props with readable model dimensions. For roads, building surfaces, people, vehicles or an irregular footprint, draw the area manually.
 
-1. For the original v0.1.0 manager or HF1, close the app and apply the **HF2** patch once. It adds support for all seven PolyZones files and keeps the QuickCMD fix.
-2. Open the manager and confirm RTZ Target v0.1.5 is enabled. Go to **Updates → Check for updates** and choose **Update** for RTZ PolyZones. For a first install, choose **Install** from the mod library.
-3. For a local package, use **Mod library → RTZ PolyZones → Manage → Install from file**, select `RTZ-PolyZones-v0.1.2-Windows-x64.zip` and confirm the tag `v0.1.2`.
-4. Review any existing files before applying. The manager installs four Luau files, the cursor plugin and two export tools. Keep your saved zones and settings.
-5. For automatic Lua export, open **Manage → Open export folder** and run `Start-Desktop-Export.cmd`. Leave its window open. It reads saved zones immediately and updates the file on your Desktop.
+While the editor is open, it blocks normal movement, combat and vehicle controls and leaves camera look available. Your VISE noclip setting stays unchanged.
 
-### Manual installation
+## Draw a custom zone
 
-Extract the entire release ZIP to a separate folder. Run `Install-PolyZones.cmd`, check the active VISE release folder and type **YES**. The installer recognizes the v0.1.0 and v0.1.1 editors, backs up replaced files and stops if it encounters unrecognized edits. To export, run `Start-Desktop-Export.cmd` from the extracted folder. For a custom game location, pass `-Root "D:\path\to\release"` to the export launcher.
-
-## Start drawing
-
-In Story Mode, use `/pzcreate garage` in QuickCMD or toggle the editor with **Ctrl+Shift+F6**. The shortcut works without QuickCMD.
-
-## Draw a square
-
-1. Move the crosshair to the first corner and **left-click**. A numbered dot marks the hit.
-2. Move left. The yellow guide follows your cursor. Click a second time to fix that edge in cyan.
-3. Click the third and fourth corners in order around the perimeter. The faint outline previews the closing edge and height.
-4. Press **F8** to connect the last corner to the first and save. You only need four clicks. A square depends on where you put the corners.
+Start a draft with `/pzcreate garage` or **Ctrl + Shift + F6**. Left-click each corner in order around the perimeter. The yellow line previews the next edge and cyan lines mark placed edges. For a rectangle, click four corners and press **F8** to close the last edge and save.
 
 | Control | Action |
 | --- | --- |
-| Left mouse button | Add one corner per click. Holding the button does not draw extra points. |
-| F7 | Undo the last corner or pending click. |
-| F8 | Validate and save a polygon with 3 to 12 corners. |
-| F9 | Discard the draft. Cancelling an edit leaves the saved zone intact. |
+| Shift + left-click | Preview a box fitted to a prop, or try another object. |
+| Left-click | Add one manual corner. Holding the button adds no extra points. |
+| F7 | Restore the draft before the box preview, undo a corner or cancel a pending click. |
+| F8 | Validate and save a box or polygon with 3 to 12 corners. |
+| F9 | Discard the draft. Cancelling an edit preserves the saved zone. |
 | Page Up / Page Down | Raise or lower the top by 0.25 m. |
 | Shift + Page Up / Page Down | Raise or lower the bottom by 0.25 m. |
-| Ctrl+Shift+F7 | Show or hide saved zones. |
+| Ctrl + Shift + F7 | Show or hide saved boundaries. |
 
-F6 and Shift+F6 no longer place points. The launcher may still use F6 for its own mouse lock. If the pointer stays centered or the camera turns as you move, toggle the launcher's cursor lock. The editor requests camera-look and attack suppression only while drawing and keeps attack suppressed until you release a held click.
+F6 alone does not place points. If the pointer stays centered, check the launcher’s cursor lock.
 
-A cyan crosshair indicates a recent surface hit. A yellow one means the editor is checking the surface or has no hit yet. Each click checks its own ray up to 75 m away. The panel ignores clicks. Leave at least 10 cm between corners. Use a simple perimeter without crossed edges, redundant points or overlapping segments. Initial height runs from 0.1 m below the lowest hit to 2 m above the highest.
+A cyan crosshair indicates a recent surface hit. A yellow one means the editor is checking the surface or has no hit yet. Click a visible surface within 75 m and outside the panel. Leave at least 10 cm between manual corners. Avoid crossing or overlapping edges. The initial height for a hand-drawn zone runs from 0.1 m below the lowest hit to 2 m above the highest.
+
+## Install on Windows x64
+
+Use **VISE 1.0.1 with Luau** and keep **RTZ Target** enabled. QuickCMD v0.5.0 is optional. Close the game and launcher and stop any previous desktop export with **Ctrl+C** before updating.
+
+### RTZ Mod Manager
+
+1. Download [RTZ Mod Manager v0.1.0.3 (HF3)](https://github.com/apotyonpython/RTZ-Mod-Manager/releases/tag/v0.1.0.3). Choose the full Windows ZIP or the optional patch for an existing installation. If the footer reads **v0.1.0 HF3**, you already have it.
+2. Click **Check for updates**. Install or update **RTZ Target v0.1.6** and keep it enabled. HF3 also supports v0.1.5. If you saw “File in use by polyzones”, leave both mods installed and retry in HF3.
+3. Choose **Install** or **Update** on **RTZ PolyZones**. If you disabled it earlier, switch it back on. To use a local ZIP, open **Manage → Install from file**, select `RTZ-PolyZones-v0.1.3-Windows-x64.zip` and confirm `v0.1.3`.
+4. For automatic Lua export, choose **Manage → Open export folder** and run `Start-Desktop-Export.cmd`. Leave its window open to refresh `Created PolyZones.lua` on your Desktop.
+
+### Manual installation
+
+The standalone v0.1.3 installer requires **RTZ Target v0.1.5**. For Target v0.1.6, use HF3 above. Download the **Windows x64 ZIP** from the [v0.1.3 release](https://github.com/apotyonpython/RTZ_PolyZones/releases/tag/v0.1.3) for the updated editor, installer, plugin source and tests.
+
+Extract the entire ZIP to a separate folder. Run `Install-PolyZones.cmd`, check the active VISE release folder and type **YES**. The installer recognizes the v0.1.0 through v0.1.2 editors, backs up replaced files and stops if it encounters unrecognized edits. To export, run `Start-Desktop-Export.cmd` from the extracted folder. For a custom game location, pass `-Root "D:\path\to\release"` to the export launcher.
 
 ## Screenshots
 
@@ -65,7 +72,7 @@ A cyan crosshair indicates a recent surface hit. A yellow one means the editor i
 
 ## Troubleshooting
 
-- If the HUD says “Waiting for rtz-pz-cursor.asi”, check that the plugin is in the active release\plugins directory and restart the game. Both “RTZ PZ Cursor 0.1.1 loaded” and “RTZ PZ Creator 0.1.2 loaded” should appear in vise.log.
+- If the HUD says “Waiting for rtz-pz-cursor.asi”, check that the plugin is in the active release\plugins directory and restart the game. Both “RTZ PZ Cursor 0.1.1 loaded” and “RTZ PZ Creator 0.1.3 loaded” should appear in vise.log.
 - If the cursor disappears, focus the game and close the VISE menu or QuickCMD console. Release the mouse button before clicking again.
 - If no point appears, click a visible surface within range. If the latest corner is still pending, wait for its marker before saving.
 
@@ -89,7 +96,7 @@ Names are case-sensitive: 1–32 letters, digits, dots, underscores, hyphens. Th
 
 ## Persistent data and generated export
 
-Data lives at `release\scripts\.data\rtz_polyzones_runtime.json` using VISE's storage. **Keep the runtime + patched target installed for existing zones to work. The visual editor can be removed/disabled.** Your zones survive restarting the game. Do not modify storage while the game is running.
+Data lives at `release\scripts\.data\rtz_polyzones_runtime.json` using VISE's storage. **Keep PolyZones and Target enabled for interactions.** Use `/pzhide` to hide the outlines. Your zones survive restarting the game. Do not modify storage while the game is running.
 
 Start-Desktop-Export writes to the actual Windows Desktop folder (including redirected Desktop) as **Created PolyZones.lua**. It checks saved zone data every 750 ms. If you close the companion, gameplay and saving still work. Restarting it catches up with the latest saved state. The file contains every zone's ordered XYZ points, name, label, event, minZ/maxZ, range, bounding-box center, X/Y width and length, height, footprint area and perimeter. All measurements use the game's world units (metres). Width and length follow the world X and Y axes. Center is the axis-aligned bounding-box center, which may lie outside a concave polygon.
 
